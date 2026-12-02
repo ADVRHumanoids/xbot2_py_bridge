@@ -3,6 +3,9 @@ set -e
 
 # Docker creates the workspace parents as root when mounting the checkout.
 sudo chown user:user ~/test_ws ~/test_ws/src
+# pip's editable install writes egg-info into the mounted checkout, which on CI
+# belongs to the runner's UID.
+sudo chown -R user:user ~/test_ws/src/xbot2_py_bridge/python
 
 source ~/env/bin/activate
 export HHCM_FOREST_CLONE_DEFAULT_PROTO=https
