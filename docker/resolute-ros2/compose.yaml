@@ -1,0 +1,15 @@
+name: xbot2-py-bridge-resolute
+
+services:
+  dev:
+    build: .
+    working_dir: /home/user
+    stdin_open: true
+    tty: true
+    entrypoint: /bin/bash
+    volumes:
+      - ../scripts:/home/user/scripts:ro
+      - ../..:/home/user/test_ws/src/xbot2_py_bridge
+    environment:
+      ROS_DISTRO: lyrical
+      FOREST_JOBS: ${FOREST_JOBS:-1}

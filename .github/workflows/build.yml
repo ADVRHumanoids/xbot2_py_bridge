@@ -1,0 +1,33 @@
+name: Build
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build (${{ matrix.platform }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [noble-ros2, resolute-ros2]
+    defaults:
+      run:
+        working-directory: docker/${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the Docker image and start the container
+        run: docker compose up -d --build
+      - name: Build with forest
+        run: docker compose exec -T dev bash ./scripts/build.bash
+      - name: Stop the container
+        if: always()
+        run: docker compose down --volumes
